@@ -15,6 +15,14 @@ export default async function Home({ searchParams }: PageProps) {
     <main className="min-h-screen">
       {/* Hero Section */}
       <section className="min-h-screen flex flex-col justify-center items-center px-6 py-20 relative">
+        {/* Logo - top left corner */}
+        <a
+          href="/"
+          className="absolute top-6 left-6 font-serif text-xl tracking-tight transition-opacity hover:opacity-60"
+        >
+          fotoa
+        </a>
+
         {/* Instagram handle - top right corner */}
         <a
           href="https://instagram.com/fotoa.app"
@@ -150,6 +158,12 @@ export default async function Home({ searchParams }: PageProps) {
         <div className="max-w-5xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-8">
+              <a
+                href="/"
+                className="font-serif text-lg tracking-tight transition-opacity hover:opacity-60"
+              >
+                fotoa
+              </a>
               <a
                 href="https://instagram.com/fotoa.app"
                 target="_blank"

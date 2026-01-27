@@ -1,71 +1,100 @@
-# Fotoa — MVP
+# Fotoa
 
-Next.js + Tailwind + Supabase implementation based on `../project.fotoa` PRD. The prototype walks through the full MVP flow:
+A minimal, elegant landing page for Fotoa - an iOS app for creating elevated Instagram photo dumps with a film-inspired, low-fi aesthetic.
 
-1. **Handle intake** — user enters an Instagram handle.
-2. **Upload gate** — user uploads exactly three JPG/PNG references.
-3. **Aesthetic analysis** — server route `/api/aesthetic` fakes CLIP + color clustering, persists runs to Supabase when configured.
-4. **Mood board preview** — 2×3 collage with palette strip + aesthetic label.
-5. **Editor** — client-side filters (film, pastel, grain) and adjustments (brightness/contrast/warmth) using CSS filters.
-6. **Export** — `/api/export` simulates writing to Supabase `exports` and returns a placeholder download link.
+## Tech Stack
 
-All data currently uses mocked AI assets (Unsplash placeholders) but the plumbing is ready for real models and storage.
+- **Framework**: Next.js 14 (App Router)
+- **Styling**: Tailwind CSS
+- **Database**: Supabase
+- **Fonts**: Crimson Pro (serif) + Inter (sans-serif)
 
-## Getting started
+## Getting Started
+
+### 1. Install dependencies
 
 ```bash
-pnpm install
-pnpm dev
+npm install
 ```
 
-## Environment
+### 2. Set up Supabase
 
-Create `fotoa/.env.local` with:
+1. Create a new project at [supabase.com](https://supabase.com)
+2. Run the SQL in `supabase/schema.sql` in your Supabase SQL editor
+3. Copy your project URL, anon key, and service role key
 
-```
-NEXT_PUBLIC_SUPABASE_URL="https://<project>.supabase.co"
-NEXT_PUBLIC_SUPABASE_ANON_KEY="public-anon-key"
-SUPABASE_SERVICE_ROLE_KEY="service-role-key" # required for server routes to persist
-```
+### 3. Configure environment variables
 
-Without Supabase credentials the app still works, but API routes will skip persistence and log a warning.
+Copy the example env file and fill in your values:
 
-## Supabase schema (suggested)
-
-```sql
-create table public.moodboards (
-  id uuid default gen_random_uuid() primary key,
-  handle text,
-  palette text[],
-  aesthetic text,
-  prompt text,
-  uploads jsonb,
-  tiles jsonb,
-  inserted_at timestamptz default now()
-);
-
-create table public.exports (
-  id uuid primary key,
-  handle text,
-  board jsonb,
-  inserted_at timestamptz default now()
-);
+```bash
+cp .env.local.example .env.local
 ```
 
-Remember to enable Row Level Security and add policies or run the API routes with a service role key.
+Required variables:
+- `NEXT_PUBLIC_SUPABASE_URL` - Your Supabase project URL
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Your Supabase anon/public key
+- `SUPABASE_SERVICE_ROLE_KEY` - Your Supabase service role key (for admin)
+- `ADMIN_USERNAME` - Username for /admin route
+- `ADMIN_PASSWORD` - Password for /admin route
+- `NEXT_PUBLIC_SITE_URL` - Your site URL for referral links
 
-## Project layout
+### 4. Run development server
 
-- `app/page.tsx` — client-side flow + editor components.
-- `app/api/aesthetic/route.ts` — mock AI analysis, Supabase logging.
-- `app/api/export/route.ts` — export pipeline.
-- `lib/supabaseClient.ts` and `lib/supabaseAdmin.ts` — shared client helpers.
-- `components/ui/*` — buttons, inputs, cards.
+```bash
+npm run dev
+```
 
-## Next steps
+Open [http://localhost:3000](http://localhost:3000)
 
-- Replace Unsplash placeholders with generated assets (Stable Diffusion, FLUX, etc.).
-- Swap mock analysis for CLIP/K-Means service and store prompts/palettes per user.
-- Integrate UploadThing/Supabase Storage for actual file uploads, then feed signed URLs to the AI service.
-- Build the premium upsell around HD exports and advanced filters.
-# fotoa
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── admin/          # Admin dashboard
+│   ├── api/
+│   │   ├── admin/      # Admin API routes
+│   │   └── waitlist/   # Waitlist API routes
+│   ├── privacy/        # Privacy policy page
+│   ├── terms/          # Terms of service page
+│   ├── globals.css     # Global styles
+│   ├── layout.tsx      # Root layout
+│   └── page.tsx        # Landing page
+├── components/
+│   ├── FadeInSection.tsx   # Scroll animation wrapper
+│   ├── WaitlistCounter.tsx # Live waitlist count
+│   └── WaitlistForm.tsx    # Email signup form
+├── lib/
+│   ├── supabase.ts     # Supabase client
+│   └── utils.ts        # Utility functions
+supabase/
+└── schema.sql          # Database schema
+```
+
+## Features
+
+- **Email capture** with unique referral codes
+- **Referral tracking** - track who referred whom
+- **Waitlist counter** - live count of signups
+- **Admin dashboard** at `/admin` - view and export email list
+- **Scroll animations** - subtle fade-in effects
+- **Mobile-first** responsive design
+- **SEO optimized** with meta tags
+
+## Design System
+
+- **Colors**: Black (#000000), White (#FFFFFF), Gray (#737373)
+- **Typography**: Crimson Pro for headlines, Inter for body
+- **Spacing**: Generous white space, asymmetric grid
+- **Animations**: Subtle fades, no dramatic effects
+
+## Deployment
+
+Deploy to Vercel:
+
+```bash
+npm run build
+```
+
+Set environment variables in your Vercel project settings.

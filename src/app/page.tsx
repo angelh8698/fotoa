@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Image from "next/image";
 import WaitlistForm from "@/components/WaitlistForm";
 import WaitlistCounter from "@/components/WaitlistCounter";
 import FadeInSection from "@/components/FadeInSection";
@@ -18,9 +19,15 @@ export default async function Home({ searchParams }: PageProps) {
         {/* Logo - top left corner */}
         <a
           href="/"
-          className="absolute top-6 left-6 font-serif text-xl tracking-tight transition-opacity hover:opacity-60"
+          className="absolute top-6 left-6 transition-opacity hover:opacity-80"
         >
-          fotoa
+          <Image
+            src="/logo.png"
+            alt="Fotoa"
+            width={80}
+            height={32}
+            priority
+          />
         </a>
 
         {/* Instagram handle - top right corner */}
@@ -160,9 +167,14 @@ export default async function Home({ searchParams }: PageProps) {
             <div className="flex items-center gap-8">
               <a
                 href="/"
-                className="font-serif text-lg tracking-tight transition-opacity hover:opacity-60"
+                className="transition-opacity hover:opacity-80"
               >
-                fotoa
+                <Image
+                  src="/logo.png"
+                  alt="Fotoa"
+                  width={64}
+                  height={26}
+                />
               </a>
               <a
                 href="https://instagram.com/fotoa.app"
